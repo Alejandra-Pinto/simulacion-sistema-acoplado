@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación Masa-Resorte</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="input-field">
+            <label for="tipoMovimiento">SISTEMAS ACOPLADOS
+                - - - - - - - - - - - - - - - - - - -
+            </label>
+            
+            <div id="divMasa">
+                <label for="masa">Masa 1 (kg)</label>
+                <input type="number" id="masa1">
+            </div>  
+            <div id="divMasa2">
+                  <label for="masa2">Masa 2 (kg)</label>
+                  <input type="number" id="masa2">
+            </div>
+            <div id="divConstanteElasticidad">
+                  <label for="constanteElasticidad">Constante de elasticidad del resorte (N/m)</label>
+                  <input type="number" id="constanteElasticidad">
+            </div>
+            <div id="divCoeficienteFriccion">
+                <label for="coeficienteFriccion">Coeficiente de fricción</label>
+                <input type="number" id="coeficienteFriccion">
+            </div>
+            <div id="divLongitudPendulo">
+                <label for="longitudPendulo">Longitud del péndulo (m)</label>
+                <input type="number" id="longitudPendulo">
+            </div>
+            <div id="divMasaPendulo">
+                <label for="masaPendulo">Masa del péndulo (kg)</label>
+                <input type="number" id="masaPendulo">
+            </div>
+            <div id="divPosicionInicial">
+                  <label for="posicionInicial">Posición inicial del bloque (m)</label>
+                  <input type="number" id="posicionInicial">
+            </div>
+            <div id="divPosicionInicialPendulo">
+                <label for="posicionInicialPendulo">Posición inicial del péndulo (rad)</label>
+                <input type="number" id="posicionInicialPendulo">
+            </div>
+            <div id="divTiempoGraficas">
+                <label for="tiempoGraficas">Tiempo máximo de la gráfica (s)</label>
+                <input type="number" id="tiempoGraficas">
+            </div>
+            <button id="Calcular">Calcular</button>
+            </div>
+        <div class="subContenedor1"> 
+                <canvas id="simulacionResorte" width="400px" height="400" style="background-color: #f6f1f6;" ></canvas>
+                <div class="resultadosEcuaciones">  
+                    <label>Ecuación de movimiento</label>
+                    <span id="edo1">0</span>  
+                    <span id="edo2">0</span>  
+                    <br><span id="tipoVib" style="color: brown;"></span>
+                </div>
+        </div>
+        <div class="contenedorEcuacion">
+            <div id="divGraficaMovimiento" style="display: none;">
+                <label>Gráfica de movimiento</label>
+            </div>
+            <div class="SeleccionEcuacion">
+                <label for="tipoGrafica">Gráficas de las ecuaciones</label>
+                <select id="tipoGrafica">
+                    <option value="14">Todas las ecuaciones</option>
+                    <option value="11">Ecuación movimiento</option>
+                    <option value="12">Ecuación velocidad</option>
+                    <option value="13">Ecuación aceleracion</option>
+                </select>
+            </div>
+            <canvas id="graficosMovimiento" width="500px" height="300"></canvas>
+            <div class="spanConstantes">
+                <span id="c1"></span>
+                <span id="c2"></span>
+                <span id="c3"></span>
+                <span id="c4"></span>
+                <span id="c5"></span>
+                <span id="c6"></span>
+                <span id="c7"></span>
+                <span id="c8"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="simulacion.js"></script>
+</body>
+</html>
+
